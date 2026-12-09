@@ -87,6 +87,27 @@ function toggleMenu(nav, navSections, forceExpanded = null) {
 }
 
 /**
+ * Rewrites links that point to localhost or to this project's own preview/live hosts
+ * so they resolve against the current origin (window.location).
+ * @param {Element} nav The nav element
+ */
+function rewriteInternalLinks(nav) {
+  const projectHost = /^[^.]+--aem-eds--ashoktirumalla\.(aem|hlx)\.(page|live)$/i;
+  nav.querySelectorAll('a[href]').forEach((a) => {
+    let url;
+    try {
+      url = new URL(a.getAttribute('href'), window.location.href);
+    } catch (e) {
+      return;
+    }
+    const isLocal = ['localhost', '127.0.0.1'].includes(url.hostname);
+    if (isLocal || projectHost.test(url.hostname)) {
+      a.href = `${window.location.origin}${url.pathname}${url.search}${url.hash}`;
+    }
+  });
+}
+
+/**
  * loads and decorates the header, mainly the nav
  * @param {Element} block The header block element
  */
@@ -101,6 +122,7 @@ export default async function decorate(block) {
   const nav = document.createElement('nav');
   nav.id = 'nav';
   while (fragment.firstElementChild) nav.append(fragment.firstElementChild);
+  rewriteInternalLinks(nav);
 
   const classes = ['brand', 'sections', 'tools'];
   classes.forEach((c, i) => {
