@@ -5,6 +5,9 @@
 
 .hero {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
   padding: 40px 24px;
   min-height: 300px;
 }
@@ -13,7 +16,11 @@
   max-width: 1200px;
   margin-left: auto;
   margin-right: auto;
-  color: var(--background-color);
+  margin-bottom: 0;
+  color: white;
+  text-align: center;
+  font-family: caveat, cursive;
+  
 }
 
 .hero picture {
