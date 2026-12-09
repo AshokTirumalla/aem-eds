@@ -5,7 +5,7 @@
   z-index: 2;
   left: 0;
   text-align: left;
-  color: black;
+  color: black !important;
 }
 
 .edge-delivery-banner p {

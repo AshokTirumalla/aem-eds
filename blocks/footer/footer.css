@@ -1,6 +1,7 @@
 footer {
   background-color: var(--light-color);
   font-size: var(--body-font-size-xs);
+  color: rgb(161, 136, 86);
 }
 
 footer .footer > div {

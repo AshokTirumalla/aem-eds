@@ -7,6 +7,7 @@ header .nav-wrapper {
 }
 
 header nav {
+  background-color: var(--light-color);
   box-sizing: border-box;
   display: grid;
   grid-template:
@@ -19,6 +20,7 @@ header nav {
   height: var(--nav-height);
   padding: 0 24px;
   font-family: var(--body-font-family);
+  color: rgb(161, 136, 86);
 }
 
 header nav[aria-expanded='true'] {
@@ -175,7 +177,7 @@ header nav .nav-sections ul > li {
 header nav .nav-sections .nav-drop > button {
   all: unset;
   display: inline-block;
-  position: relative;
+  position: static;
   padding-right: 16px;
   cursor: pointer;
 }
@@ -202,6 +204,7 @@ header nav .nav-sections .nav-drop > button[aria-expanded='true']::after {
 header nav .nav-sections .nav-drop > button:focus-visible {
   outline: 2px solid currentcolor;
   outline-offset: 2px;
+  border-radius: 12px;
 }
 
 header nav .nav-sections ul > li > ul {
@@ -246,8 +249,14 @@ header nav .nav-sections .nav-drop > button[aria-expanded='false'] + ul {
     width: 200px;
     top: 150%;
     padding: 16px;
-    background-color: var(--light-color);
+    color:white;
+    background-color: rgb(161, 136, 86);
     white-space: initial;
+    border-radius: 6px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    overflow: hidden;
   }
 
   header nav .nav-sections .default-content-wrapper > ul > li > ul::before {
