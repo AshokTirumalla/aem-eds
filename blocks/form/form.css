@@ -9,7 +9,9 @@
     --form-font-size-m: 22px;
     --form-font-size-s: 18px;
     --form-font-size-xs: 16px;
-    --form-background-color: var(--background-color-primary);
+    /*custom form background color*/
+    --form-custom-background-color: rgb(19 19 19 / 25%);
+    --form-background-color: var(--form-custom-background-color);
     --form-padding: 0 10px;
     --form-columns: 12;
     --form-field-horz-gap: 40px;
