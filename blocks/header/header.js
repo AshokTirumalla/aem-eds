@@ -137,6 +137,16 @@ export default async function decorate(block) {
     brandLink.closest('.button-container').className = '';
   }
 
+  if (navBrand && !navBrand.querySelector('.nav-logo')) {
+    const logo = document.createElement('img');
+    logo.src = '/favicon.png';
+    logo.alt = '';
+    logo.width = 32;
+    logo.height = 32;
+    logo.className = 'nav-logo';
+    (navBrand.querySelector('.default-content-wrapper') || navBrand).prepend(logo);
+  }
+
   const navSections = nav.querySelector('.nav-sections');
   if (navSections) {
     navSections.querySelectorAll(':scope .default-content-wrapper > ul > li').forEach((navSection) => {
