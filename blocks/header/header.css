@@ -250,7 +250,7 @@ header nav .nav-sections .nav-drop > button[aria-expanded='false'] + ul {
     top: 150%;
     padding: 16px;
     color:white;
-    background-color: rgb(255 255 255 / 15%);
+    background-color: rgb(19 19 19 / 25%);
     white-space: initial;
     border-radius: 6px;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
