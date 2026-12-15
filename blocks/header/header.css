@@ -139,10 +139,12 @@ header nav[aria-expanded='true'] .nav-hamburger-icon::after {
 /* brand */
 header .nav-brand {
   grid-area: brand;
-  flex-basis: 128px;
+  flex: 0 0 auto;
+  min-width: 128px;
   font-size: var(--heading-font-size-s);
   font-weight: 700;
   line-height: 1;
+  white-space: nowrap;
 }
 
 header nav .nav-brand img {
@@ -159,6 +161,51 @@ header nav .nav-brand :has(> .nav-logo) {
 header nav .nav-brand img.nav-logo {
   width: 32px;
   height: 32px;
+}
+
+/* sparkling brand: shine sweeps across the text, logo twinkles */
+header nav .nav-brand a:any-link {
+  background: linear-gradient(
+    110deg,
+    rgb(161 136 86) 0%,
+    rgb(161 136 86) 40%,
+    rgb(255 244 200) 50%,
+    rgb(161 136 86) 60%,
+    rgb(161 136 86) 100%
+  );
+  background-size: 250% 100%;
+  background-clip: text;
+  color: transparent;
+  animation: nav-brand-shine 3s linear infinite;
+}
+
+header nav .nav-brand img.nav-logo {
+  animation: nav-logo-twinkle 3s ease-in-out infinite;
+}
+
+@keyframes nav-brand-shine {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+
+@keyframes nav-logo-twinkle {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    filter: drop-shadow(0 0 0 rgb(255 215 0 / 0%));
+  }
+
+  50% {
+    transform: scale(1.15) rotate(15deg);
+    filter: drop-shadow(0 0 6px rgb(255 215 0 / 90%));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header nav .nav-brand a:any-link,
+  header nav .nav-brand img.nav-logo {
+    animation: none;
+  }
 }
 
 /* sections */
