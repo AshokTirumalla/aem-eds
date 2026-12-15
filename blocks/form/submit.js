@@ -40,6 +40,12 @@ function generateUnique() {
   return new Date().valueOf() + Math.random();
 }
 
+// IST is a fixed UTC+05:30 (no DST), so shifting UTC gives IST regardless of the device's time zone
+function getISTTimestamp() {
+  const ist = new Date(Date.now() + 330 * 60 * 1000).toISOString();
+  return `${ist.slice(0, 10)} ${ist.slice(11, 19)} IST`;
+}
+
 function getFieldValue(fe, payload) {
   if (fe.type === 'radio') {
     return fe.form.elements[fe.name].value;
@@ -59,7 +65,7 @@ function getFieldValue(fe, payload) {
 }
 
 function constructPayload(form) {
-  const payload = { __id__: generateUnique(), timestamp: new Date().toISOString() };
+  const payload = { __id__: generateUnique(), timestamp: getISTTimestamp() };
   [...form.elements].forEach((fe) => {
     if (fe.name && !fe.matches('button') && !fe.disabled && fe.tagName !== 'FIELDSET') {
       const value = getFieldValue(fe, payload);
