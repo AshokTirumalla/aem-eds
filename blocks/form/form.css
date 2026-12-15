@@ -28,7 +28,7 @@
     --form-paragraph-margin: 0 0 0.9rem;
     --form-paragraph-font-style: none;
     --form-paragraph-font-size: var(--form-font-size-s);
-    --form-label-color: var(--label-color);
+    --form-label-color: var(--background-color-primary);
     --form-label-font-size: var(--form-font-size-s);
     --form-label-font-weight: 400;
     --form-title-font-weight: 600;
