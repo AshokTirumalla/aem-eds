@@ -59,7 +59,7 @@ function getFieldValue(fe, payload) {
 }
 
 function constructPayload(form) {
-  const payload = { __id__: generateUnique() };
+  const payload = { __id__: generateUnique(), timestamp: new Date().toISOString() };
   [...form.elements].forEach((fe) => {
     if (fe.name && !fe.matches('button') && !fe.disabled && fe.tagName !== 'FIELDSET') {
       const value = getFieldValue(fe, payload);
