@@ -158,7 +158,7 @@ main .form select {
     border: var(--form-input-border-size) solid var(--form-input-border-color);
     width: 100%;
     height: 42px;
-    color: var(--form-label-color);
+    color: black;
     padding: var(--form-input-padding);
     font-size: var(--form-input-font-size);
     max-width: unset;
