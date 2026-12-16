@@ -45,11 +45,11 @@ export default async function decorate(block) {
   }
 
   const heading = document.createElement('h2');
-  heading.textContent = `Welcome, ${user.given_name || user.name || user.email}`;
+  heading.textContent = `Welcome, ${user.given_name || user.nickname || user.email}`;
   profile.append(heading);
 
   const details = document.createElement('dl');
-  addRow(details, 'Name', user.name);
+  addRow(details, 'Nick Name', user.nickname);
   addRow(details, 'Email', user.email);
   if (user.email) addRow(details, 'Email verified', user.email_verified ? 'Yes' : 'No – check your inbox');
   profile.append(details);
@@ -59,7 +59,7 @@ export default async function decorate(block) {
   const edit = document.createElement('a');
   edit.className = 'button primary';
   edit.href = authConfig.registerReturnPath;
-  edit.textContent = 'Update my details';
+  edit.textContent = 'User details';
   const logoutButton = document.createElement('button');
   logoutButton.type = 'button';
   logoutButton.className = 'button secondary';
