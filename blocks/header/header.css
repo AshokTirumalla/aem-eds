@@ -380,3 +380,15 @@ header nav .nav-sections .nav-drop > button[aria-expanded='false'] + ul {
 header nav .nav-tools {
   grid-area: tools;
 }
+
+header nav .nav-tools .default-content-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+header nav .nav-tools .nav-auth {
+  color: currentcolor;
+  font-weight: 500;
+  white-space: nowrap;
+}

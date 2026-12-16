@@ -1,5 +1,6 @@
 import { getMetadata } from '../../scripts/aem.js';
 import { loadFragment } from '../fragment/fragment.js';
+import { authConfig, hasSessionHint, isAuthConfigured } from '../../scripts/auth.js';
 
 // media query match that indicates mobile/tablet width
 const isDesktop = window.matchMedia('(min-width: 900px)');
@@ -108,6 +109,27 @@ function rewriteInternalLinks(nav) {
 }
 
 /**
+ * Adds a "Log in" / "My account" link to the nav tools.
+ * Uses a local hint so the Auth0 SDK is not loaded on every page.
+ * @param {Element} nav The nav element
+ */
+function decorateAuthLink(nav) {
+  if (!isAuthConfigured()) return;
+  let tools = nav.querySelector('.nav-tools');
+  if (!tools) {
+    tools = document.createElement('div');
+    tools.className = 'nav-tools';
+    nav.append(tools);
+  }
+  const signedIn = hasSessionHint();
+  const link = document.createElement('a');
+  link.className = 'nav-auth';
+  link.href = signedIn ? authConfig.accountPath : authConfig.loginPath;
+  link.textContent = signedIn ? 'My account' : 'Log in';
+  (tools.querySelector('.default-content-wrapper') || tools).append(link);
+}
+
+/**
  * loads and decorates the header, mainly the nav
  * @param {Element} block The header block element
  */
@@ -129,6 +151,7 @@ export default async function decorate(block) {
     const section = nav.children[i];
     if (section) section.classList.add(`nav-${c}`);
   });
+  decorateAuthLink(nav);
 
   const navBrand = nav.querySelector('.nav-brand');
   const brandLink = navBrand.querySelector('.button');
