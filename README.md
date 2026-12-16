@@ -13,6 +13,9 @@ Before using the aem-boilerplate, we recommend you to go through the documentati
 3. [Web Performance](https://www.aem.live/developer/keeping-it-100)
 4. [Markup, Sections, Blocks, and Auto Blocking](https://www.aem.live/developer/markup-sections-blocks)
 
+Project-specific docs:
+- [Authentication (Auth0): login, registration and account](./AUTHENTICATION.md)
+
 ## Installation
 
 ```sh
