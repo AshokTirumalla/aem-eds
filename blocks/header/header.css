@@ -20,7 +20,7 @@ header nav {
   height: var(--nav-height);
   padding: 0 24px;
   font-family: var(--body-font-family);
-  color: rgb(161, 136, 86);
+  color: rgb(161 136 86);
 }
 
 header nav[aria-expanded='true'] {
@@ -161,6 +161,7 @@ header nav .nav-brand :has(> .nav-logo) {
 header nav .nav-brand img.nav-logo {
   width: 32px;
   height: 32px;
+  animation: nav-logo-twinkle 3s ease-in-out infinite;
 }
 
 /* sparkling brand: shine sweeps across the text, logo twinkles */
@@ -177,10 +178,6 @@ header nav .nav-brand a:any-link {
   background-clip: text;
   color: transparent;
   animation: nav-brand-shine 3s linear infinite;
-}
-
-header nav .nav-brand img.nav-logo {
-  animation: nav-logo-twinkle 3s ease-in-out infinite;
 }
 
 @keyframes nav-brand-shine {
@@ -311,8 +308,9 @@ header nav .nav-sections .nav-drop > button[aria-expanded='false'] + ul {
     background-color: rgb(19 19 19 / 25%);
     white-space: initial;
     border-radius: 6px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 8px 20px rgb(0 0 0 / 20%);
     backdrop-filter: blur(10px);
+    /* stylelint-disable-next-line property-no-vendor-prefix -- Safari < 18 */
     -webkit-backdrop-filter: blur(10px);
     overflow: hidden;
   }
@@ -366,6 +364,7 @@ header nav .nav-sections .nav-drop > button[aria-expanded='false'] + ul {
 /* reflection sweeps across, then rests before the next pass */
 @keyframes nav-panel-glass {
   0% { background-position: 150% 0, 0 0; }
+
   60%,
   100% { background-position: -50% 0, 0 0; }
 }

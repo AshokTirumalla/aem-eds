@@ -9,9 +9,9 @@
     --form-font-size-m: 22px;
     --form-font-size-s: 18px;
     --form-font-size-xs: 16px;
-    /*custom form background color*/
-    --form-custom-background-color: rgb(19 19 19 / 25%);
 
+    /* custom form background color */
+    --form-custom-background-color: rgb(19 19 19 / 25%);
     --form-background-color: var(--form-custom-background-color);
     --form-padding: 0 10px;
     --form-columns: 12;
@@ -26,7 +26,7 @@
     --form-input-background-color: var(--background-color-primary);
     --form-paragraph-color: var(--label-color);
     --form-paragraph-margin: 0 0 0.9rem;
-    --form-paragraph-font-style: none;
+    --form-paragraph-font-style: normal;
     --form-paragraph-font-size: var(--form-font-size-s);
     --form-label-color: var(--background-color-primary);
     --form-label-font-size: var(--form-font-size-s);
