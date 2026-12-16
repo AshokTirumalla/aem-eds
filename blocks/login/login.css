@@ -1,15 +1,24 @@
 .login {
   max-width: 480px;
-  margin: 0 auto;
+  margin: 40px auto;
   padding: 32px 24px;
   border: 1px solid var(--dark-color);
   border-radius: 8px;
-  background-color: var(--light-color);
+  background-color: rgb(255 255 255 / 75%);
   text-align: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
 }
 
 .login .login-intro > :first-child {
-  margin-top: 0;
+  margin: 0 auto;
+}
+
+.login .login-intro {
+  text-align: center;
+  font-weight: bold;
+  padding: 24px;
 }
 
 .login .login-status {
@@ -37,4 +46,46 @@
 
 .login .login-actions .button {
   margin: 0;
+}
+
+/* glass sheen: a non-interactive layer behind the card content */
+.login::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 40%),
+    inset 0 0 0 1px rgb(255 255 255 / 15%);
+  background:
+    linear-gradient(
+      115deg,
+      transparent 40%,
+      rgb(255 255 255 / 10%) 45%,
+      rgb(255 255 255 / 45%) 50%,
+      rgb(255 255 255 / 10%) 55%,
+      transparent 60%
+    ) 150% 0 / 250% 100% no-repeat,
+    linear-gradient(
+      180deg,
+      rgb(255 255 255 / 22%) 0%,
+      rgb(255 255 255 / 6%) 45%,
+      transparent 50%
+    );
+  animation: login-glass 3.5s ease-in-out infinite;
+}
+
+@keyframes login-glass {
+  0% { background-position: 150% 0, 0 0; }
+
+  60%,
+  100% { background-position: -50% 0, 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login::before {
+    animation: none;
+  }
 }
