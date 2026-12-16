@@ -1,0 +1,40 @@
+.login {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  border: 1px solid var(--dark-color);
+  border-radius: 8px;
+  background-color: var(--light-color);
+  text-align: center;
+}
+
+.login .login-intro > :first-child {
+  margin-top: 0;
+}
+
+.login .login-status {
+  margin: 16px 0;
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+
+.login .login-status[data-type="error"] {
+  border: 1px solid #b3261e;
+  color: #b3261e;
+}
+
+.login .login-status[data-type="success"] {
+  border: 1px solid #1e7b34;
+  color: #1e7b34;
+}
+
+.login .login-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.login .login-actions .button {
+  margin: 0;
+}

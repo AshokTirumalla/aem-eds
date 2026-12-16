@@ -10,6 +10,7 @@ import {
   loadSections,
   loadCSS,
   buildBlock,
+  getMetadata,
 } from './aem.js';
 
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
@@ -209,8 +210,20 @@ function loadDelayed() {
 }
 
 async function loadPage() {
+  const authRequired = getMetadata('auth').toLowerCase() === 'required';
+  if (authRequired) {
+    const { requireAuth } = await import('./auth.js');
+    if (!(await requireAuth())) return;
+  }
   await loadEager(document);
   await loadLazy(document);
+  if (authRequired) {
+    const { prefillForms } = await import('./auth.js');
+    prefillForms(document.querySelector('main')).catch((e) => {
+      // eslint-disable-next-line no-console
+      console.error('Form prefill failed', e);
+    });
+  }
   loadDelayed();
 }
 
